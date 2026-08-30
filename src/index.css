@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base-950 text-ink antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Numeric columns must align. Tabular figures are non-negotiable in a
+     trading table — proportional digits make price columns unreadable. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    @apply font-mono;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-base-700;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-base-600;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-base-950;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-white/5 bg-base-900 shadow-panel;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-white/5 px-4 py-3;
+  }
+
+  .label {
+    @apply text-2xs font-medium uppercase tracking-wider text-ink-faint;
+  }
+
+  .stat-value {
+    @apply tnum text-2xl font-semibold tracking-tight;
+  }
+
+  .table-row {
+    @apply border-b border-white/5 transition-colors hover:bg-white/[0.025];
+  }
+
+  .th {
+    @apply whitespace-nowrap px-3 py-2 text-left text-2xs font-semibold uppercase tracking-wider text-ink-faint;
+  }
+
+  .td {
+    @apply whitespace-nowrap px-3 py-2.5 text-sm;
+  }
+}
