@@ -82,3 +82,4 @@ src/
   accompanied by the reasons for and risks against.
 - The milestone progress bar is deliberately **not capped at 100%**, and the copy
   calls it a milestone, never a quota. A zero-trade day is a valid outcome.
+# bitkub-trading-bot-dashboard
